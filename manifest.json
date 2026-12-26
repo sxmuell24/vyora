@@ -1,0 +1,17 @@
+{
+  "name": "VYORA Fitness",
+  "short_name": "VYORA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1019",
+  "theme_color": "#0b1019",
+  "description": "Seguimiento personal de entrenamiento y progreso físico.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

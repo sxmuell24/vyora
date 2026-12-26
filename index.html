@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1019">
+<meta name="description" content="VYORA: seguimiento personal de entrenamiento y progreso físico.">
+<link rel="manifest" href="manifest.json">
+<title>VYORA — Fitness</title>
+<style>
+:root{--bg:#0b1019;--panel:#141e2c;--panel2:#1b293b;--line:#29384c;--text:#f3f6fb;--muted:#9aabc0;--blue:#70b8ff;--green:#67d6a0;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:86px}
+header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:auto}
+.brand{font-weight:850;letter-spacing:.12em;font-size:18px}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+main{max-width:760px;margin:auto;padding:8px 16px 30px}
+h1{font-size:26px;line-height:1.15;margin:8px 0 6px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.45}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#1b2b40,#142031);border-color:#30445d}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border-radius:14px;padding:13px}.stat strong{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}
+button,.button{border:0;border-radius:12px;background:var(--blue);color:#07111d;font-weight:750;padding:12px 15px;font-size:14px;cursor:pointer}
+button.secondary{background:#25364b;color:var(--text);border:1px solid #354a63}button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+button.danger{background:#44252b;color:#ffd8d8}.full{width:100%}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#101925f5;border-top:1px solid var(--line);display:flex;justify-content:center;gap:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{flex:1;max-width:180px;background:transparent;color:var(--muted);padding:8px 4px;font-size:11px;border-radius:10px}
+.tabs button.active{background:#20334a;color:var(--blue)}
+.tabs .ico{display:block;font-size:19px;margin-bottom:3px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,select,textarea{width:100%;background:#0d1622;border:1px solid #34465d;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
+.exercise{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0;background:#101a27}
+.exercise-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.setrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:8px}
+.setrow input{padding:9px;text-align:center}
+.pill{display:inline-block;background:#20364d;color:#9dcfff;padding:5px 9px;border-radius:99px;font-size:11px}
+.empty{text-align:center;padding:25px 10px;color:var(--muted)}
+.hidden{display:none!important}
+.listitem{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.listitem:last-child{border:0}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photo-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+canvas{width:100%;height:180px;background:#101a27;border-radius:12px}
+.notice{font-size:12px;color:#b9c9dc;background:#182638;padding:10px;border-radius:10px}
+footer{text-align:center;color:#71839a;font-size:11px;padding:10px}
+@media(min-width:600px){main{padding-left:22px;padding-right:22px}.grid.three{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">VYORA<span style="color:var(--blue)">.</span></div><div class="sub">TU ESPACIO PERSONAL · FITNESS</div></div><span class="pill">VERSIÓN 1.0</span></header>
+<main>
+<section id="home">
+  <div class="hero card">
+    <div class="small">TU PROCESO EMPIEZA AQUÍ</div>
+    <h1>Construye tu mejor versión.</h1>
+    <p style="margin-bottom:0">Registra tus entrenamientos y observa tu progreso, una sesión a la vez.</p>
+  </div>
+  <div class="grid">
+    <div class="stat"><strong id="weekCount">0</strong><span>Entrenamientos esta semana</span></div>
+    <div class="stat"><strong id="latestWeight">—</strong><span>Último peso corporal</span></div>
+    <div class="stat"><strong id="workoutCount">0</strong><span>Sesiones registradas</span></div>
+    <div class="stat"><strong id="measureCount">0</strong><span>Registros de medidas</span></div>
+  </div>
+  <div class="card">
+    <h2>Acciones rápidas</h2>
+    <div class="grid">
+      <button onclick="showTab('train')">＋ Registrar entrenamiento</button>
+      <button class="secondary" onclick="showTab('progress')">Ver mi progreso</button>
+    </div>
+  </div>
+  <div class="card"><h2>Último entrenamiento</h2><div id="lastWorkout" class="empty">Todavía no has registrado entrenamientos.</div></div>
+  <div class="card"><h2>Tu objetivo</h2><span class="pill">GANAR MASA MUSCULAR</span><p>Perfil inicial: principiante · 4–5 días por semana.</p></div>
+</section>
+
+<section id="train" class="hidden">
+  <h1>Entrenamiento</h1><p>Registra lo que haces para poder comparar tus sesiones.</p>
+  <div class="card">
+    <label for="workoutName">Nombre de la rutina</label><input id="workoutName" placeholder="Ej. Pecho y tríceps">
+    <label for="workoutDate">Fecha</label><input id="workoutDate" type="date">
+    <div class="row" style="margin-top:14px"><h2 style="margin:0">Ejercicios</h2><button class="secondary" onclick="addExercise()">＋ Añadir</button></div>
+    <div id="exerciseList"></div>
+    <button class="full" style="margin-top:14px" onclick="saveWorkout()">Guardar entrenamiento</button>
+  </div>
+  <div class="notice">Consejo: registra las series de trabajo. No necesitas entrenar al fallo en todas las series; prioriza la técnica y aumenta la carga gradualmente.</div>
+  <div class="card"><h2>Historial reciente</h2><div id="workoutHistory" class="empty">Aún no hay sesiones.</div></div>
+</section>
+
+<section id="progress" class="hidden">
+  <h1>Mi progreso</h1><p>El progreso se construye con registros consistentes, no con un solo dato.</p>
+  <div class="card">
+    <h2>Peso corporal</h2>
+    <div class="row">
+      <div><label for="bodyWeight">Peso (kg)</label><input id="bodyWeight" type="number" min="1" max="500" step="0.1" placeholder="Ej. 68.5"></div>
+      <div><label for="weightDate">Fecha</label><input id="weightDate" type="date"></div>
+    </div>
+    <button class="full" style="margin-top:12px" onclick="saveWeight()">Guardar peso</button>
+    <div id="weightHistory" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>Medidas corporales</h2>
+    <div class="grid">
+      <div><label for="chest">Pecho (cm)</label><input id="chest" type="number" step=".1" placeholder="—"></div>
+      <div><label for="waist">Cintura (cm)</label><input id="waist" type="number" step=".1" placeholder="—"></div>
+      <div><label for="arm">Brazo (cm)</label><input id="arm" type="number" step=".1" placeholder="—"></div>
+      <div><label for="leg">Pierna (cm)</label><input id="leg" type="number" step=".1" placeholder="—"></div>
+    </div>
+    <label for="measureDate">Fecha</label><input id="measureDate" type="date">
+    <button class="full" style="margin-top:12px" onclick="saveMeasurements()">Guardar medidas</button>
+    <div id="measureHistory" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>Fotos de progreso</h2>
+    <p class="small">Las fotos se guardan en este dispositivo. Usa condiciones de luz y distancia parecidas para comparar.</p>
+    <label for="photoInput">Añadir fotografía</label><input id="photoInput" type="file" accept="image/*" capture="environment">
+    <div id="photoGrid" class="photo-grid" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section id="profile" class="hidden">
+  <h1>Mi perfil</h1><p>Tu configuración personal.</p>
+  <div class="card">
+    <label for="userName">Cómo quieres que te llamemos</label><input id="userName" placeholder="Tu nombre">
+    <label>Objetivo principal</label><input value="Ganar masa muscular" disabled>
+    <label>Nivel</label><input value="Principiante" disabled>
+    <label>Frecuencia prevista</label><input value="4–5 días por semana" disabled>
+    <button class="full" style="margin-top:14px" onclick="saveProfile()">Guardar perfil</button>
+  </div>
+  <div class="card">
+    <h2>Tus datos</h2><p class="small">Los registros se guardan localmente en este navegador. Si borras los datos del navegador o cambias de teléfono, podrías perderlos.</p>
+    <button class="secondary full" onclick="exportData()">Exportar copia de seguridad</button>
+    <label for="importFile">Restaurar copia de seguridad</label><input id="importFile" type="file" accept="application/json" onchange="importData(event)">
+  </div>
+  <div class="card"><h2>Sobre VYORA</h2><p>Versión 1.0 · Prototipo personal de seguimiento fitness.</p></div>
+</section>
+</main>
+<nav class="tabs">
+<button class="active" data-tab="home" onclick="showTab('home')"><span class="ico">⌂</span>Inicio</button>
+<button data-tab="train" onclick="showTab('train')"><span class="ico">＋</span>Entrenar</button>
+<button data-tab="progress" onclick="showTab('progress')"><span class="ico">↗</span>Progreso</button>
+<button data-tab="profile" onclick="showTab('profile')"><span class="ico">○</span>Perfil</button>
+</nav>
+<script>
+const KEY='vyora_v1_data';
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{workouts:[],weights:[],measurements:[],profile:{name:''}}}catch(e){return {workouts:[],weights:[],measurements:[],profile:{name:''}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function today(){return new Date().toISOString().slice(0,10)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(tab){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(tab).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));render();window.scrollTo(0,0)}
+function addExercise(name='',sets=3){const id='ex'+Math.random().toString(36).slice(2);const div=document.createElement('div');div.className='exercise';div.dataset.id=id;div.innerHTML=`<div class="exercise-top"><input class="exname" placeholder="Nombre del ejercicio" value="${esc(name)}"><button class="ghost" onclick="this.closest('.exercise').remove()" aria-label="Eliminar">✕</button></div><div class="small" style="margin-top:10px">Series · peso en kg · repeticiones</div><div class="sets"></div><button class="secondary" style="margin-top:8px;padding:8px 10px" onclick="addSet(this)">＋ Serie</button>`;document.getElementById('exerciseList').appendChild(div);for(let i=0;i<sets;i++)addSet(div.querySelector('button'))}
+function addSet(btn){const parent=btn.closest('.exercise');const n=parent.querySelectorAll('.setrow').length+1;const row=document.createElement('div');row.className='setrow';row.innerHTML=`<input type="number" min="0" step=".5" placeholder="kg" aria-label="Peso serie ${n}"><input type="number" min="1" step="1" placeholder="reps" aria-label="Repeticiones serie ${n}"><button class="ghost" onclick="this.parentElement.remove()">Quitar</button>`;parent.querySelector('.sets').appendChild(row)}
+function saveWorkout(){const name=document.getElementById('workoutName').value.trim();const date=document.getElementById('workoutDate').value||today();const exercises=[...document.querySelectorAll('#exerciseList .exercise')].map(e=>({name:e.querySelector('.exname').value.trim(),sets:[...e.querySelectorAll('.setrow')].map(r=>({kg:Number(r.children[0].value)||0,reps:Number(r.children[1].value)||0})).filter(s=>s.kg||s.reps)})).filter(e=>e.name&&e.sets.length);if(!name||!exercises.length){alert('Añade un nombre de rutina y al menos un ejercicio con peso o repeticiones.');return}db.workouts.unshift({id:Date.now(),name,date,exercises});persist();document.getElementById('workoutName').value='';document.getElementById('exerciseList').innerHTML='';addExercise();alert('Entrenamiento guardado.')}
+function saveWeight(){const v=Number(document.getElementById('bodyWeight').value);const date=document.getElementById('weightDate').value||today();if(!v||v<1){alert('Introduce un peso válido.');return}db.weights.unshift({value:v,date});persist();document.getElementById('bodyWeight').value='';alert('Peso guardado.')}
+function saveMeasurements(){const fields=['chest','waist','arm','leg'];const values={};fields.forEach(k=>{const v=Number(document.getElementById(k).value);if(v>0)values[k]=v});if(!Object.keys(values).length){alert('Introduce al menos una medida.');return}db.measurements.unshift({date:document.getElementById('measureDate').value||today(),values});persist();fields.forEach(k=>document.getElementById(k).value='');alert('Medidas guardadas.')}
+function render(){document.getElementById('weekCount').textContent=db.workouts.filter(w=>(Date.now()-new Date(w.date+'T00:00:00').getTime())<7*86400000).length;document.getElementById('workoutCount').textContent=db.workouts.length;document.getElementById('measureCount').textContent=db.measurements.length;document.getElementById('latestWeight').textContent=db.weights.length?db.weights[0].value+' kg':'—';document.getElementById('lastWorkout').innerHTML=db.workouts.length?`<b>${esc(db.workouts[0].name)}</b><div class="small">${esc(db.workouts[0].date)} · ${db.workouts[0].exercises.length} ejercicios</div>`:'Todavía no has registrado entrenamientos.';document.getElementById('workoutHistory').innerHTML=db.workouts.length?db.workouts.slice(0,8).map(w=>`<div class="listitem"><div><b>${esc(w.name)}</b><div class="small">${esc(w.date)} · ${w.exercises.length} ejercicios</div></div><span class="pill">${w.exercises.reduce((a,e)=>a+e.sets.length,0)} series</span></div>`).join(''):'Aún no hay sesiones.';document.getElementById('weightHistory').innerHTML=db.weights.slice(0,6).map(w=>`<div class="listitem"><span>${esc(w.date)}</span><b>${w.value} kg</b></div>`).join('');document.getElementById('measureHistory').innerHTML=db.measurements.slice(0,5).map(m=>`<div class="listitem"><span>${esc(m.date)}</span><span class="small">${Object.entries(m.values).map(([k,v])=>({chest:'Pecho',waist:'Cintura',arm:'Brazo',leg:'Pierna'}[k]+': '+v+' cm')).join(' · ')}</span></div>`).join('');document.getElementById('userName').value=db.profile.name||''}
+function saveProfile(){db.profile.name=document.getElementById('userName').value.trim();persist();alert('Perfil guardado.')}
+function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vyora-respaldo.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.workouts||!x.weights||!x.measurements)throw 0;db=x;persist();alert('Copia restaurada.')}catch(_){alert('El archivo no es una copia válida de VYORA.')}};r.readAsText(f)}
+const PHOTO_DB='vyora_photos';
+function openPhotoDB(){return new Promise((res,rej)=>{const q=indexedDB.open(PHOTO_DB,1);q.onupgradeneeded=()=>q.result.createObjectStore('photos',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function loadPhotos(){try{const d=await openPhotoDB();const tx=d.transaction('photos','readonly');const req=tx.objectStore('photos').getAll();req.onsuccess=()=>{document.getElementById('photoGrid').innerHTML='';req.result.sort((a,b)=>b.id-a.id).forEach(p=>{const img=document.createElement('img');img.src=p.data;img.alt='Foto de progreso';document.getElementById('photoGrid').appendChild(img)})}}catch(e){}}
+document.getElementById('photoInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Selecciona una imagen.');if(f.size>8*1024*1024)return alert('La imagen debe pesar menos de 8 MB.');const reader=new FileReader();reader.onload=async()=>{try{const d=await openPhotoDB();d.transaction('photos','readwrite').objectStore('photos').add({data:reader.result,date:today()});loadPhotos();alert('Foto guardada en este dispositivo.')}catch(err){alert('No se pudo guardar la foto.')}};reader.readAsDataURL(f);e.target.value=''});
+document.getElementById('workoutDate').value=today();document.getElementById('weightDate').value=today();document.getElementById('measureDate').value=today();addExercise();render();loadPhotos();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
