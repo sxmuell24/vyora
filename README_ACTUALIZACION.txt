@@ -1,22 +1,21 @@
-VYORA 1.7 — BIBLIOTECA AMPLIADA
+VYORA 1.7.1 — FICHAS DE EJERCICIO CON PESTAÑAS
 
-Actualización desde VYORA 1.6.
+Esta actualización parte de VYORA 1.7.
 
-Novedades:
-- Biblioteca con ejercicios de gimnasio y casa.
-- Filtros por grupo muscular, equipamiento y nivel.
-- Nuevos ejercicios de glúteos y antebrazos, además de variantes con bandas, peso corporal, kettlebells y TRX.
-- Fichas con técnica, respiración, errores frecuentes y consejos para principiantes.
-- Alternativas cuando el equipamiento no está disponible, con advertencias cuando la sustitución cambia el estímulo.
-- Favoritos y botón para añadir ejercicios al entrenamiento.
+Cambios:
+- Al abrir un ejercicio, se oculta la lista y se muestra su ficha individual.
+- La ficha contiene pestañas: Resumen, Técnica, Músculos, Alternativas y Multimedia.
+- Botón para volver a la biblioteca.
+- Se puede marcar como favorito desde la ficha.
+- Se conserva el botón para añadir el ejercicio al entrenamiento.
+- Se actualiza la caché del service worker para publicar la nueva interfaz.
 
-INSTALACIÓN:
-1. Haz una copia de seguridad desde Perfil > Exportar copia de seguridad.
+Instalación:
+1. Haz una copia de seguridad desde VYORA antes de actualizar.
 2. En GitHub, abre el repositorio sxmuell24/vyora.
 3. Sube y reemplaza index.html y sw.js en la raíz.
-4. Confirma los cambios y espera a que GitHub Pages publique la actualización.
-5. Abre VYORA y comprueba la versión 1.7.
+4. Pulsa Commit changes y espera a que GitHub Pages publique.
+5. Abre VYORA y comprueba que aparece VERSIÓN 1.7.1.
 
-IMPORTANTE:
-No borres los datos de Chrome ni desinstales VYORA. Esta actualización no modifica las claves de almacenamiento de tus registros ni la base de datos de fotos.
-Los videos enlazan a búsquedas de YouTube, no a videos individualmente verificados. Los diagramas son esquemáticos.
+No borres los datos del navegador ni desinstales la PWA.
+Los videos siguen abriendo búsquedas de YouTube y los diagramas siguen siendo esquemáticos.
