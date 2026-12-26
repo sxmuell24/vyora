@@ -1,27 +1,23 @@
-VYORA 1.3 — GESTIÓN DE REGISTROS
+VYORA 1.4 — actualización de cámara, galería y edición
 
-Archivos incluidos:
+Archivos:
 - index.html
 - sw.js
 
-Novedades:
-- Editar y eliminar entrenamientos desde Historial.
-- Editar y eliminar registros de peso corporal.
-- Editar y eliminar registros de medidas.
-- Confirmación antes de eliminar.
-- El selector de fotos ya no fuerza la cámara; permite elegir desde galería o tomar una foto, según el selector de Android.
-- Se conservan las claves de almacenamiento existentes: vyora_v1_data y vyora_photos.
+Cambios:
+- Editor de entrenamientos en una sola pantalla.
+- Permite modificar nombre, fecha, ejercicios, series, peso y repeticiones.
+- Permite añadir y quitar ejercicios y series.
+- Dos opciones para fotos: cámara (capture environment) y galería.
+- Cada foto muestra fecha y tiene botón Eliminar con confirmación.
+- Se conserva el almacenamiento local existente y la base IndexedDB de fotos (vyora_photos).
+- Se actualizó el nombre de caché del service worker para forzar la descarga de los archivos nuevos.
 
-ACTUALIZACIÓN DESDE ANDROID:
-1. Conserva una copia de seguridad JSON antes de actualizar.
-2. En GitHub, abre el repositorio sxmuell24/vyora.
-3. Sube y reemplaza index.html y sw.js en la raíz.
-4. Confirma los cambios (Commit changes).
-5. Espera a que GitHub Pages publique.
-6. Cierra VYORA completamente y vuelve a abrirla. Si no actualiza, abre el sitio en Chrome y recarga.
+Instalación:
+1. Descomprime el ZIP.
+2. En el repositorio GitHub de VYORA, reemplaza index.html y sw.js.
+3. Haz Commit changes y espera a que GitHub Pages publique.
+4. Cierra la app y vuelve a abrirla. No borres los datos del navegador ni desinstales la PWA.
 
-IMPORTANTE:
-- No borres los datos del sitio ni desinstales VYORA.
-- Los registros se guardan localmente en el dispositivo.
-- La edición de entrenamientos usa cuadros de diálogo del navegador para cambiar nombre, fecha, ejercicios existentes y valores de sus series. No añade ni elimina series durante la edición en esta versión.
-- Haz primero una copia de seguridad. No pruebes restaurar sobre tus datos actuales.
+Importante:
+Haz una copia de seguridad JSON antes de actualizar. La edición y la gestión de fotos deben probarse en el teléfono. La cámara directa depende de que Android/Chrome conceda permiso y de que la PWA se ejecute en un contexto seguro (HTTPS).
