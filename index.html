@@ -40,6 +40,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 .listitem:last-child{border:0}
 .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photo-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
 canvas{width:100%;height:180px;background:#101a27;border-radius:12px}
+.muscle-charts{display:grid;grid-template-columns:1fr;gap:12px}.muscle-chart{background:#0e1926;border:1px solid var(--line);border-radius:13px;padding:10px;min-width:0}.muscle-chart h3{margin:2px 0 0;text-align:center}.radar{width:100%;height:auto;display:block;max-height:290px}.muscle-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:4px}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.muscle-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}.muscle-table th,.muscle-table td{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right}.muscle-table th:first-child,.muscle-table td:first-child{text-align:left}.muscle-table th{color:var(--muted);font-weight:600}.muscle-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.muscle-summary .stat strong{font-size:20px}
 .notice{font-size:12px;color:#b9c9dc;background:#182638;padding:10px;border-radius:10px}
 .library-tools{display:grid;grid-template-columns:1fr;gap:9px;margin:14px 0}.exercise-card .fav{flex:0 0 auto;background:#25364b;color:#ffd978;padding:8px 11px}.exercise-card .fav.on{background:#493a1b;color:#ffe39a}.visual-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.visual-frame{background:#0e1926;border:1px solid var(--line);border-radius:12px;padding:8px 5px;text-align:center;min-width:0}.visual-frame svg{width:100%;height:100px;display:block}.visual-frame b{font-size:11px;display:block}.visual-frame span{font-size:10px;color:var(--muted);display:block;margin-top:4px}.filter-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exercise-card .topline{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.exercise-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:9px 0}.exercise-card h3{margin:0 0 7px}.exercise-card .meta{font-size:12px;color:var(--muted);line-height:1.5}.exercise-card .actions{display:flex;gap:8px;margin-top:12px}.exercise-card .actions button{flex:1;padding:10px 8px}.tutorial-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.step{background:#0e1926;border:1px solid var(--line);border-radius:12px;padding:10px 7px;text-align:center;min-width:0}.step-figure{height:65px;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--blue)}.step b{font-size:11px;display:block}.step span{font-size:10px;color:var(--muted);display:block;margin-top:4px}.detail-section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.detail-section p{margin:6px 0}.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 footer{text-align:center;color:#71839a;font-size:11px;padding:10px}
@@ -52,7 +53,7 @@ footer{text-align:center;color:#71839a;font-size:11px;padding:10px}
 </style>
 </head>
 <body>
-<header><div><div class="brand">VYORA<span style="color:var(--blue)">.</span></div><div class="sub">TU ESPACIO PERSONAL · FITNESS</div></div><span class="pill">VERSIÓN 1.2</span></header>
+<header><div><div class="brand">VYORA<span style="color:var(--blue)">.</span></div><div class="sub">TU ESPACIO PERSONAL · FITNESS</div></div><span class="pill">VERSIÓN 1.5</span></header>
 <main>
 <section id="home">
   <div class="hero card">
@@ -150,7 +151,7 @@ footer{text-align:center;color:#71839a;font-size:11px;padding:10px}
     <button class="secondary full" onclick="exportData()">Exportar copia de seguridad</button>
     <label for="importFile">Restaurar copia de seguridad</label><input id="importFile" type="file" accept="application/json" onchange="importData(event)">
   </div>
-  <div class="card"><h2>Sobre VYORA</h2><p>Versión 1.3 · Seguimiento personal de entrenamiento y progreso.</p></div>
+  <div class="card"><h2>Sobre VYORA</h2><p>Versión 1.5 · Seguimiento personal de entrenamiento y progreso.</p></div>
 </section>
 </main>
 <nav class="tabs">
@@ -220,12 +221,70 @@ function saveMeasurements(){const fields=['chest','waist','arm','leg'];const val
 function render(){
  document.getElementById('weekCount').textContent=db.workouts.filter(w=>(Date.now()-new Date(w.date+'T00:00:00').getTime())<7*86400000).length;
  document.getElementById('workoutCount').textContent=db.workouts.length;document.getElementById('measureCount').textContent=db.measurements.length;document.getElementById('latestWeight').textContent=db.weights.length?db.weights[0].value+' kg':'—';
+ renderMuscleAnalytics();
  document.getElementById('lastWorkout').innerHTML=db.workouts.length?`<b>${esc(db.workouts[0].name)}</b><div class="small">${esc(db.workouts[0].date)} · ${db.workouts[0].exercises.length} ejercicios</div>`:'Todavía no has registrado entrenamientos.';
  document.getElementById('workoutHistory').innerHTML=db.workouts.length?db.workouts.slice(0,8).map(w=>`<div class="listitem"><div><b>${esc(w.name)}</b><div class="small">${esc(w.date)} · ${w.exercises.length} ejercicios · ${w.exercises.reduce((a,e)=>a+e.sets.length,0)} series</div><div class="actions"><button class="secondary" onclick="editWorkout('${w.id}')">Editar</button><button class="ghost" onclick="deleteWorkout('${w.id}')">Eliminar</button></div></div></div>`).join(''):'Aún no hay sesiones.';
  document.getElementById('weightHistory').innerHTML=db.weights.slice(0,6).map(w=>`<div class="listitem"><div><span>${esc(w.date)}</span><b> · ${w.value} kg</b><div class="actions"><button class="secondary" onclick="editWeight('${w.id}')">Editar</button><button class="ghost" onclick="deleteWeight('${w.id}')">Eliminar</button></div></div></div>`).join('');
  document.getElementById('measureHistory').innerHTML=db.measurements.slice(0,5).map(m=>`<div class="listitem"><div><b>${esc(m.date)}</b><div class="small">${Object.entries(m.values).map(([k,v])=>({chest:'Pecho',waist:'Cintura',arm:'Brazo',leg:'Pierna'}[k]+': '+v+' cm')).join(' · ')}</div><div class="actions"><button class="secondary" onclick="editMeasurement('${m.id}')">Editar</button><button class="ghost" onclick="deleteMeasurement('${m.id}')">Eliminar</button></div></div></div>`).join('');
  document.getElementById('userName').value=db.profile.name||'';
 }
+const MUSCLE_GROUPS=['Pecho','Espalda','Hombros','Bíceps','Tríceps','Piernas','Glúteos','Abdomen'];
+function normalizeMuscleText(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function muscleGroupsInText(value){
+ const t=normalizeMuscleText(value), found=[];
+ const rules=[
+  ['Pecho',/pectoral|\bpecho\b/],['Espalda',/dorsal|espalda|trapecio|romboide/],
+  ['Hombros',/deltoide|hombro/],['Bíceps',/biceps/],['Tríceps',/triceps/],
+  ['Piernas',/cuadriceps|isquiotibial|femoral|pantorrilla|gemelo|soleo|pierna/],
+  ['Glúteos',/glute/],['Abdomen',/abdomen|abdominal|oblicuo|transverso/]
+ ];
+ rules.forEach(([group,re])=>{if(re.test(t))found.push(group)});return found;
+}
+function radarSvg(values, color, label){
+ const W=320,H=286,cx=160,cy=137,r=91,n=MUSCLE_GROUPS.length,max=Math.max(1,...values);
+ const pt=(i,scale)=>{const a=(-Math.PI/2)+(Math.PI*2*i/n);return [cx+Math.cos(a)*r*scale,cy+Math.sin(a)*r*scale]};
+ const poly=(scale)=>MUSCLE_GROUPS.map((_,i)=>pt(i,scale).map(v=>v.toFixed(1)).join(',')).join(' ');
+ let svg=`<svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">`;
+ [0.25,0.5,0.75,1].forEach(sc=>{svg+=`<polygon points="${poly(sc)}" fill="none" stroke="#34465d" stroke-width="1"/>`});
+ MUSCLE_GROUPS.forEach((g,i)=>{const [x,y]=pt(i,1),[lx,ly]=pt(i,1.27);svg+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#34465d" stroke-width="1"/><text x="${lx}" y="${ly}" fill="#b9c9dc" font-size="10" text-anchor="middle" dominant-baseline="middle">${g}</text>`});
+ const coords=values.map((v,i)=>pt(i,Math.max(0,Math.min(1,v/max))));
+ svg+=`<polygon points="${coords.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${color}" fill-opacity=".2" stroke="${color}" stroke-width="2.5"/>`;
+ coords.forEach(([x,y])=>svg+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${color}"/>`);
+ return svg+'</svg>';
+}
+function renderMuscleAnalytics(){
+ const host=document.getElementById('muscleAnalytics');if(!host)return;
+ const period=document.getElementById('musclePeriod')?.value||'30';
+ const now=new Date();now.setHours(0,0,0,0);
+ const workouts=db.workouts.filter(w=>{if(!w.date)return false;const d=new Date(w.date+'T00:00:00');if(Number.isNaN(d.getTime())||d>now)return false;if(period==='all')return true;const days=Number(period);const start=new Date(now);start.setDate(start.getDate()-(days-1));return d>=start});
+ const volume=Object.fromEntries(MUSCLE_GROUPS.map(g=>[g,0]));
+ const sessions=Object.fromEntries(MUSCLE_GROUPS.map(g=>[g,new Set()]));
+ let unclassified=0;
+ workouts.forEach((w,wi)=>{
+  const workoutMuscles=new Set();
+  (w.exercises||[]).forEach(ex=>{
+   const lib=EXERCISES.find(x=>normalizeMuscleText(x.n)===normalizeMuscleText(ex.name));
+   if(!lib){unclassified++;return;}
+   const sets=(ex.sets||[]).length;if(!sets)return;
+   let primary=lib.g==='Piernas'?'Piernas':MUSCLE_GROUPS.includes(lib.g)?lib.g:null;
+   if(primary){volume[primary]+=sets;workoutMuscles.add(primary)}
+   const secondary=muscleGroupsInText(lib.s).filter(g=>g!==primary);
+   secondary.forEach(g=>{volume[g]+=sets*0.5;workoutMuscles.add(g)});
+  });
+  workoutMuscles.forEach(g=>sessions[g].add(w.id??(w.date+'-'+wi)));
+ });
+ const vol=MUSCLE_GROUPS.map(g=>volume[g]);
+ const freq=MUSCLE_GROUPS.map(g=>sessions[g].size);
+ const totalSets=vol.reduce((a,b)=>a+b,0),totalSessions=workouts.length;
+ if(!workouts.length){host.innerHTML='<div class="empty">No hay entrenamientos en este período. Registra una sesión o cambia el período.</div>';return}
+ const rows=MUSCLE_GROUPS.map((g,i)=>`<tr><td>${g}</td><td>${vol[i].toFixed(vol[i]%1?1:0)}</td><td>${freq[i]}</td></tr>`).join('');
+ host.innerHTML=`<div class="muscle-summary"><div class="stat"><strong>${totalSets.toFixed(totalSets%1?1:0)}</strong><span>Series equivalentes</span></div><div class="stat"><strong>${totalSessions}</strong><span>Sesiones analizadas</span></div></div>
+ <div class="muscle-charts"><div class="muscle-chart"><h3>Volumen muscular</h3>${radarSvg(vol,'#70b8ff','Gráfica de volumen muscular')}<div class="small" style="text-align:center">Series equivalentes estimadas</div></div><div class="muscle-chart"><h3>Frecuencia muscular</h3>${radarSvg(freq,'#67d6a0','Gráfica de frecuencia muscular')}<div class="small" style="text-align:center">Sesiones por grupo muscular</div></div></div>
+ <table class="muscle-table"><thead><tr><th>Grupo muscular</th><th>Series eq.</th><th>Sesiones</th></tr></thead><tbody>${rows}</tbody></table>
+ <p class="small" style="margin-bottom:0">Cálculo estimado: cada serie de un músculo principal cuenta como 1; cada participación secundaria cuenta como 0,5. La frecuencia cuenta una sola vez por grupo en cada sesión. Los ejercicios que no coinciden con la biblioteca no se clasifican (${unclassified}).</p>`;
+}
+document.getElementById('musclePeriod').addEventListener('change',renderMuscleAnalytics);
+
 function ensureIds(){['workouts','weights','measurements'].forEach(k=>db[k].forEach((x,i)=>{if(x.id==null)x.id=String(Date.now())+'-'+k+'-'+i}))}
 
 let editingWorkoutId=null, editingWorkoutDraft=null;

@@ -1,23 +1,20 @@
-VYORA 1.4 — actualización de cámara, galería y edición
+VYORA 1.5 — ANALÍTICA MUSCULAR
 
-Archivos:
-- index.html
-- sw.js
+Archivos: index.html y sw.js
 
-Cambios:
-- Editor de entrenamientos en una sola pantalla.
-- Permite modificar nombre, fecha, ejercicios, series, peso y repeticiones.
-- Permite añadir y quitar ejercicios y series.
-- Dos opciones para fotos: cámara (capture environment) y galería.
-- Cada foto muestra fecha y tiene botón Eliminar con confirmación.
-- Se conserva el almacenamiento local existente y la base IndexedDB de fotos (vyora_photos).
-- Se actualizó el nombre de caché del service worker para forzar la descarga de los archivos nuevos.
+NOVEDADES
+- Panel de distribución muscular en la sección Progreso.
+- Períodos: últimos 7, 30 (predeterminado), 90 días y todo el historial.
+- Dos gráficas tipo radar: volumen muscular y frecuencia muscular.
+- Tabla con series equivalentes y sesiones por grupo muscular.
+- Cálculo estimado: 1 serie para músculo principal y 0,5 para cada grupo secundario identificado en la biblioteca.
+- Los registros existentes y las fotos se conservan; no se modifica el formato de almacenamiento.
 
-Instalación:
+INSTALACIÓN
 1. Descomprime el ZIP.
-2. En el repositorio GitHub de VYORA, reemplaza index.html y sw.js.
-3. Haz Commit changes y espera a que GitHub Pages publique.
-4. Cierra la app y vuelve a abrirla. No borres los datos del navegador ni desinstales la PWA.
+2. En el repositorio GitHub sxmuell24/vyora, reemplaza index.html y sw.js.
+3. Pulsa Commit changes y espera a que GitHub Pages publique los cambios.
+4. Cierra y vuelve a abrir VYORA. No borres los datos del navegador.
 
-Importante:
-Haz una copia de seguridad JSON antes de actualizar. La edición y la gestión de fotos deben probarse en el teléfono. La cámara directa depende de que Android/Chrome conceda permiso y de que la PWA se ejecute en un contexto seguro (HTTPS).
+IMPORTANTE
+Los ejercicios deben coincidir con los nombres de la biblioteca para clasificarse automáticamente. Los no reconocidos aparecen contabilizados como no clasificados y no se asignan a un músculo al azar. Mantén una copia JSON antes de actualizar.
