@@ -1,20 +1,16 @@
-VYORA 1.5 — ANALÍTICA MUSCULAR
+VYORA 1.5.1 — CORRECCIÓN DE FOTOS Y GRÁFICA MUSCULAR
 
-Archivos: index.html y sw.js
-
-NOVEDADES
-- Panel de distribución muscular en la sección Progreso.
-- Períodos: últimos 7, 30 (predeterminado), 90 días y todo el historial.
-- Dos gráficas tipo radar: volumen muscular y frecuencia muscular.
-- Tabla con series equivalentes y sesiones por grupo muscular.
-- Cálculo estimado: 1 serie para músculo principal y 0,5 para cada grupo secundario identificado en la biblioteca.
-- Los registros existentes y las fotos se conservan; no se modifica el formato de almacenamiento.
+Esta actualización corrige un error de VYORA 1.5: faltaba el bloque de la gráfica muscular y el código intentaba conectar un selector inexistente, interrumpiendo la inicialización de la app.
 
 INSTALACIÓN
-1. Descomprime el ZIP.
-2. En el repositorio GitHub sxmuell24/vyora, reemplaza index.html y sw.js.
-3. Pulsa Commit changes y espera a que GitHub Pages publique los cambios.
-4. Cierra y vuelve a abrir VYORA. No borres los datos del navegador.
+1. Descarga y descomprime este ZIP.
+2. En el repositorio GitHub sxmuell24/vyora, abre Add file → Upload files.
+3. Sube y reemplaza únicamente index.html y sw.js.
+4. Pulsa Commit changes y espera a que GitHub Pages publique los cambios.
+5. Cierra VYORA por completo y vuelve a abrirla. Si no se actualiza, espera un minuto y vuelve a abrirla.
 
 IMPORTANTE
-Los ejercicios deben coincidir con los nombres de la biblioteca para clasificarse automáticamente. Los no reconocidos aparecen contabilizados como no clasificados y no se asignan a un músculo al azar. Mantén una copia JSON antes de actualizar.
+- No borres los datos de Chrome ni el almacenamiento del sitio.
+- No desinstales VYORA.
+- Esta corrección conserva la base IndexedDB `vyora_photos` y el almacén `photos` de las versiones anteriores. No migra, borra ni sobrescribe las fotos guardadas.
+- Tras actualizar, entra en Progreso: la gráfica debe aparecer antes del registro de peso. En Fotos de progreso deben reaparecer las fotos anteriores y volver a funcionar cámara y galería.
