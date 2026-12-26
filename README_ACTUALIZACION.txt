@@ -1,16 +1,25 @@
-VYORA 1.5.1 — CORRECCIÓN DE FOTOS Y GRÁFICA MUSCULAR
+VYORA 1.6 — Gráfica muscular unificada
 
-Esta actualización corrige un error de VYORA 1.5: faltaba el bloque de la gráfica muscular y el código intentaba conectar un selector inexistente, interrumpiendo la inicialización de la app.
+CONTENIDO
+- index.html
+- sw.js
+
+CAMBIOS
+- Se reemplazan las dos gráficas separadas por una sola gráfica hexagonal.
+- Selector Volumen / Frecuencia para cambiar el indicador mostrado.
+- Se conserva el selector de período: 7, 30, 90 días y todo el historial.
+- La tabla muestra el valor del indicador seleccionado.
+- Se puede tocar un punto de la gráfica o el nombre de un músculo en la tabla para ver series equivalentes, sesiones y ejercicios registrados para ese grupo.
+- Se mantienen los cálculos anteriores: músculo principal = 1 serie; participación secundaria = 0,5 series.
+- Se mantiene la base de datos y el código de fotos de VYORA 1.5.1.
+- Se actualiza el caché del service worker.
 
 INSTALACIÓN
-1. Descarga y descomprime este ZIP.
-2. En el repositorio GitHub sxmuell24/vyora, abre Add file → Upload files.
-3. Sube y reemplaza únicamente index.html y sw.js.
-4. Pulsa Commit changes y espera a que GitHub Pages publique los cambios.
-5. Cierra VYORA por completo y vuelve a abrirla. Si no se actualiza, espera un minuto y vuelve a abrirla.
+1. Descomprimir el ZIP.
+2. En GitHub, abrir el repositorio y seleccionar Add file > Upload files.
+3. Subir index.html y sw.js, reemplazando los existentes.
+4. Pulsar Commit changes y esperar a que GitHub Pages publique los cambios.
+5. Abrir VYORA y comprobar Progreso.
 
 IMPORTANTE
-- No borres los datos de Chrome ni el almacenamiento del sitio.
-- No desinstales VYORA.
-- Esta corrección conserva la base IndexedDB `vyora_photos` y el almacén `photos` de las versiones anteriores. No migra, borra ni sobrescribe las fotos guardadas.
-- Tras actualizar, entra en Progreso: la gráfica debe aparecer antes del registro de peso. En Fotos de progreso deben reaparecer las fotos anteriores y volver a funcionar cámara y galería.
+No borrar los datos del navegador ni desinstalar VYORA. Esta actualización no requiere borrar el almacenamiento local.
