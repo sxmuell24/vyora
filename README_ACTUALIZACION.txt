@@ -3,7 +3,6 @@ VYORA 1.8.1 — GUÍA DE PRESS DE BANCA
 Archivos incluidos:
 - index.html
 - sw.js
-- README_ACTUALIZACION.txt
 
 Cambios:
 - Se amplían las instrucciones del Press de banca con preparación, ejecución, respiración, errores frecuentes y seguridad.
