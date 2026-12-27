@@ -1,15 +1,15 @@
-VYORA 1.8.0 — FICHAS DE EJERCICIOS EN TRES PESTAÑAS
+VYORA 1.8.1 — GUÍA DE PRESS DE BANCA
 
 Archivos incluidos:
 - index.html
 - sw.js
 
-Novedades:
-- Cada ejercicio abre su ficha al tocar su nombre o imagen (cuando exista una imagen asignada).
-- Se elimina el botón «Ver tutorial» como forma de abrir la ficha.
-- La ficha tiene únicamente tres pestañas: Info, Instrucciones e Historial.
-- El historial muestra solo las sesiones donde aparece ese ejercicio, con fecha, rutina, series, peso, repeticiones y volumen.
-- Se mantienen las funciones y los datos existentes de VYORA 1.7.1.
+Cambios:
+- Se amplían las instrucciones del Press de banca con preparación, ejecución, respiración, errores frecuentes y seguridad.
+- Se añade el tipo de ejercicio a la pestaña Info.
+- Press de banca queda clasificado como Principiante.
+- Se conservan las tres pestañas: Info, Instrucciones e Historial.
+- No se modifican las claves de almacenamiento ni los registros guardados.
 
 ACTUALIZACIÓN DESDE ANDROID:
 1. Antes de actualizar, exporta una copia de seguridad desde Perfil > Exportar copia de seguridad.
@@ -20,5 +20,5 @@ ACTUALIZACIÓN DESDE ANDROID:
 
 IMPORTANTE:
 - No borres los datos del sitio ni desinstales VYORA.
-- Esta actualización no cambia las claves de almacenamiento ni modifica los entrenamientos guardados.
-- La biblioteca actual no trae fotografías reales para todos los ejercicios; la ficha abre al tocar el nombre y admite mostrar una imagen cuando se añada al ejercicio.
+- Esta actualización no modifica entrenamientos, peso, medidas ni fotos guardadas.
+- La guía visual sigue siendo esquemática; no sustituye una demostración presencial de técnica.
